@@ -58,7 +58,7 @@ declare module PlayFabServerModule {
          */
         AwardSteamAchievement(request: PlayFabServerModels.AwardSteamAchievementRequest, callback: PlayFabModule.ApiCallback<PlayFabServerModels.AwardSteamAchievementResult>, customData?: any, extraHeaders?: { [key: string]: string }): Promise<PlayFabModule.ApiCallback<PlayFabServerModels.AwardSteamAchievementResult>>;
         /**
-         * Bans users by PlayFab ID with optional IP address for the provided game.
+         * Bans users by PlayFab ID for the provided game.
          * https://docs.microsoft.com/rest/api/playfab/server/account-management/banusers
          */
         BanUsers(request: PlayFabServerModels.BanUsersRequest, callback: PlayFabModule.ApiCallback<PlayFabServerModels.BanUsersResult>, customData?: any, extraHeaders?: { [key: string]: string }): Promise<PlayFabModule.ApiCallback<PlayFabServerModels.BanUsersResult>>;
@@ -548,6 +548,11 @@ declare module PlayFabServerModule {
          * https://docs.microsoft.com/rest/api/playfab/server/authentication/loginwithiosdeviceid
          */
         LoginWithIOSDeviceID(request: PlayFabServerModels.LoginWithIOSDeviceIDRequest, callback: PlayFabModule.ApiCallback<PlayFabServerModels.ServerLoginResult>, customData?: any, extraHeaders?: { [key: string]: string }): Promise<PlayFabModule.ApiCallback<PlayFabServerModels.ServerLoginResult>>;
+        /**
+         * Signs in the user with a Nintendo service account token from a trusted server, returning a session identifier.
+         * https://docs.microsoft.com/rest/api/playfab/server/authentication/loginwithnintendoserviceaccount
+         */
+        LoginWithNintendoServiceAccount(request: PlayFabServerModels.LoginWithNintendoServiceAccountRequest, callback: PlayFabModule.ApiCallback<PlayFabServerModels.ServerLoginResult>, customData?: any, extraHeaders?: { [key: string]: string }): Promise<PlayFabModule.ApiCallback<PlayFabServerModels.ServerLoginResult>>;
         /**
          * Signs the user in using a PlayStation :tm: Network authentication code, returning a session identifier that can
          * subsequently be used for API calls which require an authenticated user
@@ -1077,7 +1082,7 @@ declare module PlayFabServerModels {
         Created?: string;
         /** The time when this ban expires. Permanent bans do not have expiration date. */
         Expires?: string;
-        /** The IP address on which the ban was applied. May affect multiple players. */
+        /** Deprecated. The IP address stored on this legacy player ban. Use GetIPBansForTitle to read title-level IP bans. */
         IPAddress?: string;
         /** Unique PlayFab assigned ID of the user on whom the operation will be performed. */
         PlayFabId?: string;
@@ -1091,7 +1096,7 @@ declare module PlayFabServerModels {
     export interface BanRequest {
         /** The duration in hours for the ban. Leave this blank for a permanent ban. */
         DurationInHours?: number;
-        /** IP address to be banned. May affect multiple players. */
+        /** Deprecated. IP address to associate with this player ban. Use CreateIPBan to create a title-level IP ban. */
         IPAddress?: string;
         /** Unique PlayFab assigned ID of the user on whom the operation will be performed. */
         PlayFabId: string;
@@ -2614,6 +2619,7 @@ declare module PlayFabServerModels {
         | "IPAddressNotFound"
         | "PSNNextGenNotConfiguredForTitle"
         | "InvalidNintendoIssuer"
+        | "NamespaceHasAutomation"
         | "MatchmakingEntityInvalid"
         | "MatchmakingPlayerAttributesInvalid"
         | "MatchmakingQueueNotFound"
@@ -2934,6 +2940,8 @@ declare module PlayFabServerModels {
         | "GameSaveAlreadyAutoRolledBack"
         | "GameSaveManifestNotEligibleForRestore"
         | "GameSaveManifestArchived"
+        | "GameSaveFileNotInManifest"
+        | "GameSaveMultipleWorkspacesCannotBeDisabled"
         | "StateShareForbidden"
         | "StateShareTitleNotInFlight"
         | "StateShareStateNotFound"
@@ -4461,6 +4469,18 @@ declare module PlayFabServerModels {
 
     }
 
+    export interface LoginWithNintendoServiceAccountRequest extends PlayFabModule.IPlayFabRequestCommon {
+        /** Automatically create a PlayFab account if one is not already linked to this Nintendo service account. */
+        CreateAccount?: boolean;
+        /** The optional custom tags associated with the request (e.g. build number, external trace identifiers, etc.). */
+        CustomTags?: { [key: string]: string | null };
+        /** The JSON Web token (JWT) returned by Nintendo after login. */
+        IdentityToken: string;
+        /** Flags for player information to include in the login response. */
+        InfoRequestParameters?: GetPlayerCombinedInfoRequestParams;
+
+    }
+
     export interface LoginWithPSNRequest extends PlayFabModule.IPlayFabRequestCommon {
         /** Auth code provided by the PlayStation :tm: Network OAuth provider. */
         AuthCode: string;
@@ -5632,7 +5652,10 @@ declare module PlayFabServerModels {
         BanId: string;
         /** The updated expiration date for the ban. Null for no change. */
         Expires?: string;
-        /** The updated IP address for the ban. Null for no change. */
+        /**
+         * Deprecated. The updated IP address for an existing player-bound IP ban. Use UpdateIPBan to update a title-level IP ban.
+         * Null for no change.
+         */
         IPAddress?: string;
         /** Whether to make this ban permanent. Set to true to make this ban permanent. This will not modify Active state. */
         Permanent?: boolean;

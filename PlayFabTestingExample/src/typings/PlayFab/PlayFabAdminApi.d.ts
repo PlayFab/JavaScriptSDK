@@ -38,7 +38,7 @@ declare module PlayFabAdminModule {
          */
         AddVirtualCurrencyTypes(request: PlayFabAdminModels.AddVirtualCurrencyTypesRequest, callback: PlayFabModule.ApiCallback<PlayFabAdminModels.BlankResult>, customData?: any, extraHeaders?: { [key: string]: string }): Promise<PlayFabModule.ApiCallback<PlayFabAdminModels.BlankResult>>;
         /**
-         * Bans users by PlayFab ID with optional IP address for the provided game.
+         * Bans users by PlayFab ID for the provided game.
          * https://docs.microsoft.com/rest/api/playfab/admin/account-management/banusers
          */
         BanUsers(request: PlayFabAdminModels.BanUsersRequest, callback: PlayFabModule.ApiCallback<PlayFabAdminModels.BanUsersResult>, customData?: any, extraHeaders?: { [key: string]: string }): Promise<PlayFabModule.ApiCallback<PlayFabAdminModels.BanUsersResult>>;
@@ -59,7 +59,7 @@ declare module PlayFabAdminModule {
          */
         CreateCloudScriptTask(request: PlayFabAdminModels.CreateCloudScriptTaskRequest, callback: PlayFabModule.ApiCallback<PlayFabAdminModels.CreateTaskResult>, customData?: any, extraHeaders?: { [key: string]: string }): Promise<PlayFabModule.ApiCallback<PlayFabAdminModels.CreateTaskResult>>;
         /**
-         * Create a Insights Scheduled Scaling task, which can scale Insights Performance Units on a schedule
+         * This API is retired and no longer creates Insights Scheduled Scaling tasks.
          * https://docs.microsoft.com/rest/api/playfab/admin/scheduledtask/createinsightsscheduledscalingtask
          */
         CreateInsightsScheduledScalingTask(request: PlayFabAdminModels.CreateInsightsScheduledScalingTaskRequest, callback: PlayFabModule.ApiCallback<PlayFabAdminModels.CreateTaskResult>, customData?: any, extraHeaders?: { [key: string]: string }): Promise<PlayFabModule.ApiCallback<PlayFabAdminModels.CreateTaskResult>>;
@@ -890,7 +890,7 @@ declare module PlayFabAdminModels {
         Created?: string;
         /** The time when this ban expires. Permanent bans do not have expiration date. */
         Expires?: string;
-        /** The IP address on which the ban was applied. May affect multiple players. */
+        /** Deprecated. The IP address stored on this legacy player ban. Use GetIPBansForTitle to read title-level IP bans. */
         IPAddress?: string;
         /** Unique PlayFab assigned ID of the user on whom the operation will be performed. */
         PlayFabId?: string;
@@ -920,7 +920,7 @@ declare module PlayFabAdminModels {
     export interface BanRequest {
         /** The duration in hours for the ban. Leave this blank for a permanent ban. */
         DurationInHours?: number;
-        /** IP address to be banned. May affect multiple players. */
+        /** Deprecated. IP address to associate with this player ban. Use CreateIPBan to create a title-level IP ban. */
         IPAddress?: string;
         /** Unique PlayFab assigned ID of the user on whom the operation will be performed. */
         PlayFabId: string;
@@ -2731,6 +2731,7 @@ declare module PlayFabAdminModels {
         | "IPAddressNotFound"
         | "PSNNextGenNotConfiguredForTitle"
         | "InvalidNintendoIssuer"
+        | "NamespaceHasAutomation"
         | "MatchmakingEntityInvalid"
         | "MatchmakingPlayerAttributesInvalid"
         | "MatchmakingQueueNotFound"
@@ -3051,6 +3052,8 @@ declare module PlayFabAdminModels {
         | "GameSaveAlreadyAutoRolledBack"
         | "GameSaveManifestNotEligibleForRestore"
         | "GameSaveManifestArchived"
+        | "GameSaveFileNotInManifest"
+        | "GameSaveMultipleWorkspacesCannotBeDisabled"
         | "StateShareForbidden"
         | "StateShareTitleNotInFlight"
         | "StateShareStateNotFound"
@@ -5506,7 +5509,10 @@ declare module PlayFabAdminModels {
         BanId: string;
         /** The updated expiration date for the ban. Null for no change. */
         Expires?: string;
-        /** The updated IP address for the ban. Null for no change. */
+        /**
+         * Deprecated. The updated IP address for an existing player-bound IP ban. Use UpdateIPBan to update a title-level IP ban.
+         * Null for no change.
+         */
         IPAddress?: string;
         /** Whether to make this ban permanent. Set to true to make this ban permanent. This will not modify Active state. */
         Permanent?: boolean;

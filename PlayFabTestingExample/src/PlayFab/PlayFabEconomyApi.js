@@ -14,9 +14,9 @@ if(!PlayFab.settings) {
 if(!PlayFab._internalSettings) {
     PlayFab._internalSettings = {
         entityToken: null,
-        sdkVersion: "1.222.260922",
+        sdkVersion: "1.224.261204",
         requestGetParams: {
-            sdk: "JavaScriptSDK-1.222.260922"
+            sdk: "JavaScriptSDK-1.224.261204"
         },
         sessionTicket: null,
         verticalName: null, // The name of a customer vertical. This is only for customers running a private cluster. Generally you shouldn't touch this
@@ -224,7 +224,7 @@ if(!PlayFab._internalSettings) {
 }
 
 PlayFab.buildIdentifier = "adobuild_javascriptsdk_115";
-PlayFab.sdkVersion = "1.222.260922";
+PlayFab.sdkVersion = "1.224.261204";
 PlayFab.GenerateErrorReport = function (error) {
     if (error == null)
         return "";
@@ -341,6 +341,10 @@ PlayFab.EconomyApi = {
         return PlayFab._internalSettings.ExecuteRequestWrapper("/Inventory/GetTransactionHistory", request, "X-EntityToken", callback, customData, extraHeaders);
     },
 
+    GetXsollaPaymentToken: function (request, callback, customData, extraHeaders) {
+        return PlayFab._internalSettings.ExecuteRequestWrapper("/Inventory/GetXsollaPaymentToken", request, "X-EntityToken", callback, customData, extraHeaders);
+    },
+
     PublishDraftItem: function (request, callback, customData, extraHeaders) {
         return PlayFab._internalSettings.ExecuteRequestWrapper("/Catalog/PublishDraftItem", request, "X-EntityToken", callback, customData, extraHeaders);
     },
@@ -375,6 +379,10 @@ PlayFab.EconomyApi = {
 
     RedeemSteamInventoryItems: function (request, callback, customData, extraHeaders) {
         return PlayFab._internalSettings.ExecuteRequestWrapper("/Inventory/RedeemSteamInventoryItems", request, "X-EntityToken", callback, customData, extraHeaders);
+    },
+
+    RedeemXsollaInventoryItems: function (request, callback, customData, extraHeaders) {
+        return PlayFab._internalSettings.ExecuteRequestWrapper("/Inventory/RedeemXsollaInventoryItems", request, "X-EntityToken", callback, customData, extraHeaders);
     },
 
     ReportItem: function (request, callback, customData, extraHeaders) {

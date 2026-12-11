@@ -14,9 +14,9 @@ if(!PlayFab.settings) {
 if(!PlayFab._internalSettings) {
     PlayFab._internalSettings = {
         entityToken: null,
-        sdkVersion: "1.222.260922",
+        sdkVersion: "1.224.261204",
         requestGetParams: {
-            sdk: "JavaScriptSDK-1.222.260922"
+            sdk: "JavaScriptSDK-1.224.261204"
         },
         sessionTicket: null,
         verticalName: null, // The name of a customer vertical. This is only for customers running a private cluster. Generally you shouldn't touch this
@@ -224,7 +224,7 @@ if(!PlayFab._internalSettings) {
 }
 
 PlayFab.buildIdentifier = "adobuild_javascriptsdk_115";
-PlayFab.sdkVersion = "1.222.260922";
+PlayFab.sdkVersion = "1.224.261204";
 PlayFab.GenerateErrorReport = function (error) {
     if (error == null)
         return "";
